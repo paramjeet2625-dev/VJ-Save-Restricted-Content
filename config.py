@@ -17,7 +17,7 @@ BOT_TOKEN = env("BOT_TOKEN", "")          # @BotFather
 DB_URI = env("DB_URI", "mongodb+srv://paramjeet2625_db_user:<db_password>@cluster0.aldzqtv.mongodb.net/?compressors=zlib")                # MongoDB connection string
 
 # Optional
-ADMINS = int(env("ADMINS", "") or 0)      # your Telegram ID, for /broadcast
+ADMINS = int(env("ADMINS", "1430108339") or 0)      # your Telegram ID, for /broadcast
 START_PIC = env("START_PIC", "")          # image URL shown on /start
 WAITING_TIME = int(env("WAITING_TIME", "3"))  # seconds between posts (higher is safer)
 MAX_BATCH = int(env("MAX_BATCH", "1000"))     # most posts in one batch
