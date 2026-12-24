@@ -51,9 +51,8 @@ class Bot(Client):
             max_concurrent_transmissions=8,  # default is 1: one transfer at a time
             sleep_threshold=5
         )
-
-    async def start(self):
-        await super().start()
+    async def start(self, *args, **kwargs):   
+        await super().start(*args, **kwargs)  
         await db.setup()
         await self.set_bot_commands([
             types.BotCommand("start", "Start the bot"),
