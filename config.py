@@ -13,7 +13,7 @@ def env(name, value=""):
 # Required
 API_ID = int(env("API_ID", "31928554") or 0)      # my.telegram.org
 API_HASH = env("API_HASH", "f335cd33b87719e41de3a0125a08852f")            # my.telegram.org
-BOT_TOKEN = env("BOT_TOKEN", "")          # @BotFather
+BOT_TOKEN = env("BOT_TOKEN", "9123026171:AAHc7_PjQ6_xdZHCZJEergE779p2swzBA94")          # @BotFather
 DB_URI = env("DB_URI", "mongodb+srv://paramjeet2625_db_user:<db_password>@cluster0.aldzqtv.mongodb.net/?compressors=zlib")                # MongoDB connection string
 
 # Optional
