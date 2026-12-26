@@ -456,9 +456,15 @@ LOGINS = {}
 
 def user_client(name, session=None):
     return Client(
-        name, api_id=API_ID, api_hash=API_HASH,
-        session_string=session, in_memory=True, no_updates=True
+        name,
+        api_id=API_ID,
+        api_hash=API_HASH,
+        session_string=session,
+        in_memory=True,
+        sleep_threshold=60,
     )
+    
+    
 
 
 async def safe_disconnect(client):
