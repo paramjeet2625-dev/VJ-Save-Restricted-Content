@@ -4,12 +4,13 @@ import os
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-try:  # faster event loop; must be set before pyrogram is imported
-    import uvloop
-    asyncio.set_event_loop_policy(uvloop.EventLoopPolicy())
-    asyncio.set_event_loop(asyncio.new_event_loop())
-except ImportError:
-    pass
+# try:  # faster event loop; must be set before pyrogram is imported
+#     import uvloop
+#     asyncio.set_event_loop_policy(uvloop.EventLoopPolicy())
+#     asyncio.set_event_loop(asyncio.new_event_loop())
+# except ImportError:
+#     pass
+
 
 from pyrogram import Client, types
 from config import API_ID, API_HASH, BOT_TOKEN
