@@ -569,52 +569,6 @@ async def login_step(bot, user_id, state, text):
     except Exception as e:
         await fail(f"Login error: {escape(str(e))}")
 
-    async def say(msg):
-        await say(bot, user_id, "🔐", "login", msg, markup=cancel_kb())
-
-    async def fail(msg):
-        await end_login(user_id)
-        await say(bot, user_id, "⚠️", "login failed", msg, tip="Open /start → ⚙️ settings to try again.")
-
-    try:
-        if state["step"] == "phone":
-            phone = "+" + "".join(c for c in text if c.isdigit())
-            client = user_client(f"login_{user_id}")
-            state["client"] = client
-            await client.connect()
-            code = await client.send_code(phone)
-            state.update(step="code", phone=phone, hash=code.phone_code_hash)
-            await say("OTP sent to your Telegram account.\n\n"
-                      "Send it with spaces: if the OTP is <code>12345</code>, send <code>1 2 3 4 5</code>.")
-
-        elif state["step"] == "code":
-            code = "".join(c for c in text if c.isdigit())
-            try:
-                result = await state["client"].sign_in(state["phone"], state["hash"], code)
-            except PhoneCodeInvalid:
-                return await say("Wrong OTP. Send it again.")
-            except SessionPasswordNeeded:
-                state["step"] = "password"
-                return await say("Two-step verification is on. Send your password.")
-            if not isinstance(result, User):
-                return await fail("No Telegram account exists for this number.")
-            await finish_login(bot, user_id, state)
-
-        else:
-            try:
-                await state["client"].check_password(password=text)
-            except PasswordHashInvalid:
-                return await say("Wrong password. Send it again.")
-            await finish_login(bot, user_id, state)
-
-    except PhoneNumberInvalid:
-        await fail("Invalid phone number.")
-    except PhoneCodeExpired:
-        await fail("OTP expired.")
-    except FloodWait as e:
-        await fail(f"Telegram asks to wait {e.value} seconds.")
-    except Exception as e:
-        await fail(f"Login error: {escape(str(e))}")
 
 
 async def logout(user_id):
