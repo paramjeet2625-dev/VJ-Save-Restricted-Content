@@ -1323,7 +1323,7 @@ class Job:
             if not self.session:
                 raise NeedLogin
             client = user_client(f"save_{self.user_id}", self.session)
-            await client.connect()
+            await client.start()
             try:
                 client.me = await client.get_me()
             except Exception:
