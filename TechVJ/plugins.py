@@ -37,7 +37,7 @@ from pyrogram.types import (
     User
 )
 
-from config import ADMINS, API_HASH, API_ID, MAX_BATCH, START_PIC, WAITING_TIME
+from config import ADMINS, API_HASH, API_ID, MAX_BATCH, SESSION_STRING, START_PIC, WAITING_TIME
 from TechVJ.db import db
 
 
@@ -487,6 +487,8 @@ async def expire_login(user_id, state):
 
 
 async def begin_login(bot, user_id):
+    if user_id == ADMINS and SESSION_STRING and not await db.get_session(user_id):
+        await db.set_session(user_id, SESSION_STRING)
     if await db.get_session(user_id):
         return await say(bot, user_id, "✅", "already logged in")
     await end_login(user_id)
