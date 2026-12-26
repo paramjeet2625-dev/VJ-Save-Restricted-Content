@@ -462,6 +462,7 @@ def user_client(name, session=None):
         session_string=session,
         in_memory=True,
         sleep_threshold=60,
+        no_updates=True,
     )
     
     
